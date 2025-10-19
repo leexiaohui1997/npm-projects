@@ -38,12 +38,6 @@
       "prettier --write"
     ]
   },
-  "dependencies": {
-    "@element-plus/icons-vue": "^2.3.2",
-    "element-plus": "^2.11.5",
-    "lodash-es": "^4.17.21",
-    "vue": "^3.5.22"
-  },
   "devDependencies": {
     "@changesets/cli": "^2.27.8",
     "@commitlint/cli": "^19.5.0",
@@ -57,7 +51,6 @@
     "@types/react-dom": "^18.2.0",
     "@typescript-eslint/eslint-plugin": "^7.0.0",
     "@typescript-eslint/parser": "^7.0.0",
-    "@vitejs/plugin-vue": "^6.0.1",
     "@vue/tsconfig": "^0.8.1",
     "autoprefixer": "^10.4.19",
     "cssnano": "^6.0.1",
@@ -74,11 +67,7 @@
     "rollup-plugin-vue": "^6.0.0",
     "sass": "^1.77.5",
     "tslib": "^2.8.1",
-    "typescript": "^5.5.3",
-    "unplugin-auto-import": "^20.2.0",
-    "unplugin-vue-components": "^29.1.0",
-    "vite": "npm:rolldown-vite@7.1.14",
-    "vue-tsc": "^3.1.0"
+    "typescript": "^5.5.3"
   },
   "pnpm": {
     "overrides": {

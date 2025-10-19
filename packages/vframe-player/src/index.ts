@@ -52,6 +52,7 @@ export default class VFramePlayer {
   private isPaused = true;
   private isEnd = false;
   private pausedTime = 0;
+  private rafId = 0;
   private isYoYo = false;
   private loopCount = 1;
 
@@ -92,19 +93,23 @@ export default class VFramePlayer {
   }
 
   private async loadImgs() {
-    this.imgs = await Promise.all(
-      this.options.imgArr?.map(async (imgUrl) => {
-        return await new Promise<HTMLImageElement>((resolve) => {
+    const list = await Promise.all(
+      this.options.imgArr?.map((imgUrl) => {
+        return new Promise<HTMLImageElement | null>((resolve) => {
           const img = new Image();
-          img.src = imgUrl;
+          img.crossOrigin = 'anonymous';
           img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = imgUrl;
         });
       }) || []
     );
+
+    this.imgs = list.filter((img): img is HTMLImageElement => !!img);
     const widths = this.imgs.map((img) => img.width);
     const heights = this.imgs.map((img) => img.height);
-    this.maxImgWidth = Math.max(Number.NEGATIVE_INFINITY, ...widths);
-    this.maxImgHeight = Math.max(Number.NEGATIVE_INFINITY, ...heights);
+    this.maxImgWidth = Math.max(0, ...widths);
+    this.maxImgHeight = Math.max(0, ...heights);
     this.endFrame = this.frameCount - 1;
   }
 
@@ -161,7 +166,7 @@ export default class VFramePlayer {
     }
 
     if (this.lastFrameTime && Date.now() - this.lastFrameTime < this.frameInterval) {
-      requestAnimationFrame(() => this.renderNextFrame());
+      this.rafId = requestAnimationFrame(() => this.renderNextFrame());
       return;
     }
 
@@ -203,7 +208,7 @@ export default class VFramePlayer {
     }
 
     this.currentFrame += this.isYoYo ? -1 : 1;
-    requestAnimationFrame(() => this.renderNextFrame());
+    this.rafId = requestAnimationFrame(() => this.renderNextFrame());
   }
 
   private setPaused(isPaused: boolean) {
@@ -258,6 +263,7 @@ export default class VFramePlayer {
   }
 
   public pause() {
+    this.pausedTime = Date.now();
     this.setPaused(true);
     this.options.onPaused?.();
   }
@@ -277,5 +283,17 @@ export default class VFramePlayer {
         this.lastFrameTime = 0;
       }
     }
+  }
+
+  public destroy() {
+    this.setPaused(true);
+    if (this.rafId) {
+      cancelAnimationFrame(this.rafId);
+      this.rafId = 0;
+    }
+    if (this.canvas && this.canvas.parentNode) {
+      this.canvas.parentNode.removeChild(this.canvas);
+    }
+    this.imgs = [];
   }
 }

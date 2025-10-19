@@ -1,6 +1,6 @@
 {
   "name": "@leexiaohui/vframe-player",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": false,
   "license": "MIT",
   "author": "橙续缘 <1287338537@qq.com>",
@@ -9,7 +9,7 @@
     "url": "git+https://github.com/leexiaohui1997/npm-projects.git",
     "directory": "packages/vframe-player"
   },
-  "homepage": "https://github.com/leexiaohui1997/npm-projects/tree/main/packages/vframe-player#readme",
+  "homepage": "https://leexiaohui1997.github.io/npm-projects/#/docs/vframe-player/readme",
   "bugs": {
     "url": "https://github.com/leexiaohui1997/npm-projects/issues"
   },

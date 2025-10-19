@@ -131,6 +131,8 @@ onMounted(() => {
   - 跳转并渲染到指定帧（0 基）。必须位于当前播放区间内。
 - `set<K extends keyof VFramePlayerOptions>(key: K, value: VFramePlayerOptions[K]): void`
   - 动态更新选项，并触发 `onOptionsChange`。`loop` 与 `fps` 均即时生效：在播放中修改 `fps` 将在下一帧开始按新帧率推进。
+- `destroy(): void`
+  - 停止播放并清理资源（取消 RAF、移除 Canvas、释放图片引用）。组件/页面卸载时建议调用。
 
 ### 属性
 
