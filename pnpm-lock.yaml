@@ -9,19 +9,6 @@ overrides:
 
 importers:
   .:
-    dependencies:
-      '@element-plus/icons-vue':
-        specifier: ^2.3.2
-        version: 2.3.2(vue@3.5.22)
-      element-plus:
-        specifier: ^2.11.5
-        version: 2.11.5(vue@3.5.22)
-      lodash-es:
-        specifier: ^4.17.21
-        version: 4.17.21
-      vue:
-        specifier: ^3.5.22
-        version: 3.5.22(typescript@5.9.3)
     devDependencies:
       '@changesets/cli':
         specifier: ^2.27.8
@@ -59,12 +46,9 @@ importers:
       '@typescript-eslint/parser':
         specifier: ^7.0.0
         version: 7.18.0(eslint@8.57.1)(typescript@5.9.3)
-      '@vitejs/plugin-vue':
-        specifier: ^6.0.1
-        version: 6.0.1(rolldown-vite@7.1.14)(vue@3.5.22)
       '@vue/tsconfig':
         specifier: ^0.8.1
-        version: 0.8.1(typescript@5.9.3)(vue@3.5.22)
+        version: 0.8.1(typescript@5.9.3)
       autoprefixer:
         specifier: ^10.4.19
         version: 10.4.21(postcss@8.5.6)
@@ -113,18 +97,6 @@ importers:
       typescript:
         specifier: ^5.5.3
         version: 5.9.3
-      unplugin-auto-import:
-        specifier: ^20.2.0
-        version: 20.2.0
-      unplugin-vue-components:
-        specifier: ^29.1.0
-        version: 29.1.0(vue@3.5.22)
-      vite:
-        specifier: npm:rolldown-vite@7.1.14
-        version: /rolldown-vite@7.1.14(@types/node@24.7.2)(sass@1.93.2)
-      vue-tsc:
-        specifier: ^3.1.0
-        version: 3.1.1(typescript@5.9.3)
 
   apps/example:
     dependencies:
@@ -134,6 +106,9 @@ importers:
       element-plus:
         specifier: ^2.11.5
         version: 2.11.5(vue@3.5.22)
+      lodash-es:
+        specifier: ^4.17.21
+        version: 4.17.21
       vue:
         specifier: ^3.5.22
         version: 3.5.22(typescript@5.9.3)
@@ -141,6 +116,12 @@ importers:
         specifier: ^4.6.2
         version: 4.6.2(vue@3.5.22)
     devDependencies:
+      '@vitejs/plugin-vue':
+        specifier: ^6.0.1
+        version: 6.0.1(rolldown-vite@7.1.14)(vue@3.5.22)
+      '@vue/compiler-sfc':
+        specifier: ^3.5.22
+        version: 3.5.22
       '@vueuse/head':
         specifier: ^2.0.0
         version: 2.0.0(vue@3.5.22)
@@ -156,9 +137,21 @@ importers:
       markdown-it-prism:
         specifier: ^3.0.0
         version: 3.0.0
+      unplugin-auto-import:
+        specifier: ^20.2.0
+        version: 20.2.0
+      unplugin-vue-components:
+        specifier: ^29.1.0
+        version: 29.1.0(vue@3.5.22)
+      vite:
+        specifier: npm:rolldown-vite@7.1.14
+        version: /rolldown-vite@7.1.14(@types/node@24.7.2)(sass@1.93.2)
       vite-plugin-md:
         specifier: ^0.21.5
         version: 0.21.5(@vitejs/plugin-vue@6.0.1)(rolldown-vite@7.1.14)(sass@1.93.2)
+      vue-tsc:
+        specifier: ^3.1.1
+        version: 3.1.1(typescript@5.9.3)
 
   packages/vframe-player: {}
 
@@ -1963,7 +1956,7 @@ packages:
         integrity: sha512-F4yc6palwq3TT0u+FYf0Ns4Tfl9GRFURDN2gWG7L1ecIaS/4fCIuFOjMTnCyjsu/OK6vaDKLCrGAa+KvvH+h4w==,
       }
 
-  /@vue/tsconfig@0.8.1(typescript@5.9.3)(vue@3.5.22):
+  /@vue/tsconfig@0.8.1(typescript@5.9.3):
     resolution:
       {
         integrity: sha512-aK7feIWPXFSUhsCP9PFqPyFOcz4ENkb8hZ2pneL6m2UjCkccvaOhC/5KCKluuBufvp2KzkbdA2W2pk20vLzu3g==,
@@ -1978,7 +1971,6 @@ packages:
         optional: true
     dependencies:
       typescript: 5.9.3
-      vue: 3.5.22(typescript@5.9.3)
     dev: true
 
   /@vueuse/core@9.13.0(vue@3.5.22):
